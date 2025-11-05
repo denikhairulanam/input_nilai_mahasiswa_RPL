@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lihat Data Nilai</title>
+    <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+    <nav>
+        <h2>Portal Akademik</h2>
+        <div class="menu">
+            <a href="index.html">Input Nilai</a>
+            <a href="lihat-data.html" class="active">Lihat Data Mahasiswa</a>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="card">
+            <h3>Data Nilai Mahasiswa</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Nama Lengkap</th>
+                        <th>NIM</th>
+                        <th>Mata Kuliah</th>
+                        <th>Nilai</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelData"></tbody>
+            </table>
+        </div>
+    </main>
+    <script type="module">
+        import { ambilSemuaData } from "./js/dataService.js";
+        import { isiTabelData } from "./js/uiHandler.js";
+        
+        const tbody = document.getElementById("tabelData");
+        const data = await ambilSemuaData();
+        isiTabelData(tbody, data);
+    </script>
+</body>
+
+</html>
